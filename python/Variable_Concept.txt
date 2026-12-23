@@ -1,0 +1,77 @@
+NOTE : READ THE POINT WHICH U WANT..
+
+
+Here’s a structured explanation with proper points and examples regarding global variables vs local variables with parameters in Python:
+
+1. Global Variables
+Definition: Variables declared outside of all or any functions and accessible throughout the program.
+Scope: Available globally across all functions.
+Drawbacks: Overusing global variables can make debugging and maintaining code harder because functions depend on external variables.
+Example:
+
+python
+# Global variable.
+day_ensure = 2 // by default global variable.
+
+def SCHEDULE():
+    if day_ensure in (2, 6):  # Accessing global variable
+        return 'NO MATCH SCHEDULED..'
+    else:
+        day = {1: 'SUNDAY', 3: 'TUESDAY'}
+        return day.get(day_ensure, 'INVALID')
+
+print(SCHEDULE())
+
+-------------------------------------------------------------------------------------------------------------------
+2. Local Variables.
+Definition: Variables defined within a function or as function parameters.
+Scope: Accessible only inside the function where they are declared (inside scope).
+Benefit: Makes functions independent and prevents unexpected changes to global variables.
+Example:
+
+python
+def SCHEDULE(day_ensure):  # day_ensure is a local variable (parameter)
+    if day_ensure in (2, 6):
+        return 'NO MATCH SCHEDULED..'
+    else:
+        day = {1: 'SUNDAY', 3: 'TUESDAY'}
+        return day.get(day_ensure, 'INVALID')
+
+# Pass the value as an argument
+print(SCHEDULE(2))
+
+--------------------------------------------------------------------------------------------------------------------
+3. When to Use Global Variables?
+Use global variables when:
+The variable is a constant (e.g., PI = 3.14).
+The variable stores data shared across multiple functions.
+Example:
+
+python
+CONSTANT_DAYS = {1: 'SUNDAY', 3: 'TUESDAY'}
+
+def show_day(day_number):
+    return CONSTANT_DAYS.get(day_number, 'INVALID')
+
+print(show_day(1))
+
+
+--------------------------------------------------------------------------------------------------------------------
+4. How to Declare a Global Variable in a Function?
+Use the global keyword to modify a global variable inside a function so, it modify globally by outside the function also.
+Example:
+count = 0  # Global variable
+
+def increment_count():
+    global count  # Explicitly accessing the global variable
+    count += 1
+
+increment_count()
+print(count)  # Output: 1
+
+
+--------------------------------------------------------------------------------------------------------------------
+5. Summary.
+Prefer local variables and parameters for cleaner, reusable, and testable code.
+Use global variables sparingly and only when necessary.
+Use the global keyword explicitly to modify global variables in functions.

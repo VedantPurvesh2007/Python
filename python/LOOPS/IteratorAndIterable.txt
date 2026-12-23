@@ -1,0 +1,83 @@
+🔷 ITERABLE VS ITERATOR (IN COLLECTIONS & NON-COLLECTIONS) — HOW ITER() AND NEXT() REALLY WORK
+🎮 LEVEL 1: COLLECTIONS (LIST, TUPLE, SET, DICT)
+▶️ HAVE __ITER__() BY DEFAULT → THEY ARE ITERABLES
+🧠 BUT THEY DON’T START THE GAME ON THEIR OWN
+🕹️ PYTHON USES ITER(COLLECTION) TO CREATE AN ITERATOR
+🔁 THEN USES NEXT() TO PLAY STEP BY STEP
+
+SO, THE BASIC FLOW OF FETHING ELEMENT(DATA) IS { IF COLLECTION(LIST OR TUPLE) IS THERE →(then) __iter__() CALL →(to) {COLLECTION VARIABLE} AND IT RETURN → STARTING POINTER TO ITERATE ON AND THEN __NEXT__() TAKE THE LEVERAGE FROM __iter__() <- POINTER TO FETCH ALL DATA TILL STOPITERATION.}
+
+🎮 LEVEL 2: NON-COLLECTIONS (LIKE RANGE)
+▶️ THEY ALSO HAVE __ITER__() → SO THEY ARE ITERABLES TOO!
+🕹️ PYTHON CALLS ITER(RANGE) BEHIND THE SCENES DURING LOOPS
+🔁 NEXT() RETURNS ONE VALUE AT A TIME — NO NEED TO CONVERT TO LIST
+
+✅ THIS IS REAL, DON’T REMOVE DOUBT — THIS IS THE TRUTH 💯
+
+
+🔁 DIFFERENCE BETWEEN ITERABLE AND ITERATOR HERE IS BELOW..
+
+🧠 THINK OF IT LIKE THIS:
+ITERABLE IS LIKE A BOOK 📘 — YOU CAN START READING IT, BUT IT'S NOT READING ITSELF.
+
+ITERATOR IS LIKE A BOOKMARK 📑 — IT REMEMBERS WHERE YOU ARE AS YOU GO PAGE BY PAGE.
+-----------------------------------------------------------------------------------------------------------------
+
+# list = ["APPLE", "ORANGE", "BANANA"]
+
+# print(list)
+
+# ListIterObject = iter(list)
+# print(ListIterObject)
+# FirstItem = next(ListIterObject)
+
+# print(FirstItem)
+
+# SecondItem = next(ListIterObject)
+
+# print(SecondItem)
+
+# for item in ListIterObject:
+#     print(item)
+
+-----------------------------------------------------------------------------------------------------------------
+Q.ITER FETCH THE ADDRESS OF POINTER TO START THAT MEANS IT FETCH  ADDRESS OF FIRST ELEMENT OF COLLECTION.SO, ADDRESS OF 1st ELEMENT AND ADDRESS OF POINTER iter is SAME? BY MY THOUGHT, CAN YOU EXPLAIN LOGIC?
+
+# 🧠 Think of it like this:
+# Imagine a book (your list):
+
+# The iterator is like a bookmark you place at the first page.
+
+# The first element is the actual content on that first page.
+
+# The bookmark and the page are not the same, but the bookmark points to the page.
+
+# 🧪 Want Proof? Try This As Below..
+
+list = ["APPLE", "ORANGE", "BANANA"]
+
+print(list)
+
+ListIterObject = iter(list)
+print(ListIterObject)
+FirstItem = next(ListIterObject)
+
+print(id(FirstItem))
+
+
+-----------------------------------------------------------------------------------------------------------------
+
+
+
+NOTE: ANY ITERATOR LIKE (enumerate,iter,next) WILL ONLY WORK FOR ONCE.. AND SAME LOGIC IN ABOVE AND 
+'EnumerateBestInfo' <- FILE WHICH IS IN LOOPS <- FOLDER.
+
+__ITER__() method IS BEGIN WHEN THE LOOP IS CALLED LIKE OF THIS LINE -> for fruit in FRUITS:
+AND IT WILL RETURN THE ITERATOR OBJECT TO TRAVERSE THE ELEMENT OF THE COLLECTION GETTING THE LEVERAGE OF THIS..
+
+continue.... __NEXT__() method IS TAKING THE LEVERAGE FROM __ITER__() METHOD AND FETCHING THE ELEMENT FROM THE 
+__ITER__() method AND..
+
+** __ITER__() ->  __iter__() method IS CREATED BY DEFAULT WHEN YOU CREATE A COLLECTION (LIKE A LIST, TUPLE, SET, OR DICTIONARY) IN PYTHON.
+
+'in' KEYWORD IS ASSIGN THE VALUE TO THE LOOP VARIABLE FROM __NEXT__() method WHAT IT RETURNS..

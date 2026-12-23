@@ -1,0 +1,4 @@
+def greet(name='VEDANT',city='BANGALORE'): # THIS IS DEFAULT PARAMETER BUT, IF ARUGEMENT IS PASSED THEN IT WILL REPLACE BY THAT..
+    print(f'Hello {name} in {city}')
+    
+greet(name='VEDANT',city='MUMBAI') # LIKE THIS IT WILL REPLACE BY DEFAULT PARAMETERS..

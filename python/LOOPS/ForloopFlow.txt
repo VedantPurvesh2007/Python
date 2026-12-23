@@ -1,0 +1,52 @@
+FRUITS=["APPLE","GRAPES","MANGO","CHERRY"]
+print(FRUITS)
+
+for fruit in FRUITS:
+    print(fruit)
+
+--------------------------------------------------------------------------------------
+# STEP 1: INITIALIZATION
+fruits = ["apple", "banana", "cherry"]  # A COLLECTION (LIST) IS DEFINED
+# AN ITERATOR IS CREATED INTERNALLY FOR 'FRUITS' USING __ITER__()
+
+** __ITER__() ->  __iter__() method IS CREATED BY DEFAULT WHEN YOU CREATE A COLLECTION (LIKE A LIST, TUPLE, SET, OR DICTIONARY) IN PYTHON.
+
+for fruit in fruits:  # THE LOOP BEGINS, 'FRUIT' IS THE LOOP VARIABLE
+    # STEP 2: ITERATION STARTS
+    # (__NEXT__()) ->  FETCHES THE CURRENT ELEMENT AND ASSIGNS IT TO 'FRUIT'
+    
+    print(fruit)  # STEP 3: EXECUTE LOOP BODY
+    # OUTPUTS THE CURRENT ELEMENT OF 'FRUITS'
+
+# STEP 5: TERMINATION
+# ONCE ALL ELEMENTS ARE FETCHED, THE ITERATOR RAISES STOPITERATION
+# THE LOOP ENDS AUTOMATICALLY..
+
+-------------------------------------------------------------------------------------
+
+** FLOW OF ASSIGNING THE VALUE IN VARIABLE
+
+fruits = ["apple", "banana", "cherry"]
+
+1. First iteration:
+   fruit = "apple"  (Assigned via `in`)
+   print(fruit)     # Outputs: "apple"
+
+2. Second iteration:
+   fruit = "banana" (Assigned via `in`)
+   print(fruit)     # Outputs: "banana"
+
+3. Third iteration:
+   fruit = "cherry" (Assigned via `in`)
+   print(fruit)     # Outputs: "cherry"
+
+NOTE: ANY ITERATOR
+__ITER__() method IS BEGIN WHEN THE LOOP IS CALLED LIKE OF THIS LINE -> for fruit in FRUITS:
+AND IT WILL RETURN THE ITERATOR OBJECT TO TRAVERSE THE ELEMENT OF THE COLLECTION GETTING THE LEVERAGE OF THIS..
+
+continue.... __NEXT__() method IS TAKING THE LEVERAGE FROM __ITER__() METHOD AND FETCHING THE ELEMENT FROM THE 
+__ITER__() method AND..
+
+'in' KEYWORD IS ASSIGN THE VALUE TO THE LOOP VARIABLE FROM __NEXT__() method WHAT IT RETURNS..
+
+

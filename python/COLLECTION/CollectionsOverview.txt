@@ -1,0 +1,36 @@
+"COLLECTION MEANS: A COLLECTION (LISTS OR TUPLE OR DICTIONARY OR STRING OR SETS) ; ITERATION IS ONE WAY TO ACCESS THOSE ELEMENTS INDIVIDUALLY.."
+
+# LISTS:
+# Mutable: You can modify, add, or remove elements after creation.
+# Ordered: Items are stored in the order they are added.
+# Allows duplicates: You can have multiple occurrences of the same value.
+# Methods: .append(), .remove(), .pop(), .insert(), .sort(), etc.
+
+
+# A TUPLE IS AN IMMUTABLE, ORDERED COLLECTION OF ELEMENTS IN PYTHON. IT CAN STORE MULTIPLE ITEMS DIFFERENT DATA TYPES, AND ELEMENTS ARE ENCLOSED IN PARENTHESES `()`.
+
+# Immutable: Once created, you cannot modify a tuple.
+# Ordered: Items are stored in the order they are added.
+# Allows duplicates: You can have multiple occurrences of the same value.
+# Methods: .count(), .index(), but you can't add or remove elements.
+
+
+# SETS:
+# UNORDERED: The elements do not have a specific order, not access from index.
+# UNIQUE VALUES: No duplicate elements are allowed.
+# MUTABLE: You can add or remove elements.
+# METHODS: .add(), .remove(), .union(), .intersection(), .difference(), etc.
+
+
+# DICTIONARY:
+# Most probably ordered after (3.7) version: Items are stored as key-value pairs, and the order of insertion is not guaranteed (before Python 3.7).
+# Keys are unique: Each key must be unique, but values can be duplicated.
+# Mutable: You can add, update, or remove key-value pairs.
+# Methods: .get(), .keys(), .values(), .items(), .update(), etc.
+
+
+# STRING:
+# Immutable: Once created, you cannot modify its contents, but you can create a new string.
+# Ordered: Characters are stored in the order they are added.
+# Allows duplicates: You can have multiple occurrences of the same character.
+# Methods: .lower(), .upper(), .strip(), .replace(), .split(), .join(), .find(),count(), etc.

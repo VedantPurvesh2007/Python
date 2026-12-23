@@ -1,0 +1,1 @@
+print(-7//3)    # Output:  2 (-7÷3 = 2.3 → rounds DOWN TO -3)

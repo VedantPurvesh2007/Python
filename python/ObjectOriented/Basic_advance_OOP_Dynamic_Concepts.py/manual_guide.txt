@@ -1,0 +1,29 @@
+MANUAL: OOP DYNAMIC CONCEPTS
+---------------------------------------------------------
+
+TOPIC 1: EXTERNAL CONSTRUCTORS (See File 01)
+---------------------------------------------------------
+DOUBT: "Why do I assign to __init__?"
+LOGIC: Python is hardcoded to look for '__init__' at birth. 
+       Any function assigned to this name becomes the automatic 
+       setup function.
+
+TOPIC 2: EXTERNAL METHODS (See File 01)
+---------------------------------------------------------
+DOUBT: "Why do I need a reference variable (obj.M)?"
+LOGIC: The method 'M' is a tool. The reference variable 'obj' 
+       is the specific object you want to use the tool on.
+       'M' needs to know WHICH object to modify (self).
+
+TOPIC 3: PROTECTION VS FLEXIBILITY
+---------------------------------------------------------
+DOUBT: "Is this for protection?"
+LOGIC: No. This is for FLEXIBILITY. It allows you to "renovate" 
+       the class after it is built. It is like installing a 
+       new manual tool..
+
+---------------------------------------------------------
+HOW TO STUDY:
+1. Read '01_dynamic_methods.py' to grasp the syntax.
+2. Attempt '02_challenges.py' without running the code first.
+3. Check the answers. If you fail Challenge 3, re-read Topic 2.

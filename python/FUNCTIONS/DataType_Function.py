@@ -1,0 +1,5 @@
+x = input("WHAT'S X? ")
+y = input("WHAT'S Y? ")
+
+z= int(x) + int(y) # SO, BY DOING THIS WE ARE SOLVING A PROBLEM TO "NOTE": int IS JUST NOT DATATYPE IT IS FUNCTION TOO. SO IF WE PUT 'x' and 'y' IN int <- FUNCTION THEN THAT STRING NUMERS LOOKs LIKE  ACTUAL NUMBERs..
+print(z)

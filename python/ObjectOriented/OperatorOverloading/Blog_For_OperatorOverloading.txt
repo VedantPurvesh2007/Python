@@ -1,0 +1,31 @@
+UNDERSTANDING OPERATOR OVERLOADING AND CUSTOM OBJECT ADDITION
+
+INTRODUCTION:
+When you create a custom class (for example, a Book class), Python does not have a built-in definition for "adding" two objects of that class. Operators like "+" work naturally for integers, floats, strings, and lists, but for custom objects, Python does not assume what "addition" should mean.
+
+AMBIGUITY:
+Your class might represent something where "addition" could mean several different things. For instance:
+
+In a Book class, "addition" could mean adding the number of pages.
+
+It could also mean merging content.
+
+Or it could be something else entirely.
+Without a clear, built-in definition, Python refuses to guess.
+
+
+EXAMPLE:
+
+class BOOK:
+    def __init__(self, pages):
+        self.pages = pages
+
+    def __add__(self,other_object):
+        return self.pages + other_object.pages
+
+b1 = BOOK(100)
+b2 = BOOK(150)
+
+end_Result = b1 + b2 ->{IF I DON'T MAKE THE __add__() METHOD INSIDE THIS LINE WON'T WORK BECAUSE THE REASON IS IN ABOVE EXPLANTION..}
+
+print(F'END RESULT OF TWO REFERNCE VARIABLE OF TWO OBJECTS IS -> {end_Result})

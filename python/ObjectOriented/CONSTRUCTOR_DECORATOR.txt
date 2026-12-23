@@ -1,0 +1,106 @@
+📌 Step 1: Applying the Decorator
+When we write:
+
+@apply_brand_gst WHICH IS EQUAL TO Clothing_Shop=apply_brand_gst(Clothing_Shop)
+class Clothing_Shop:
+    def __init__(self, brand_name, price):
+        self.brand_name = brand_name
+        self.price = price
+
+Clothing_Shop = apply_brand_gst(Clothing_Shop)
+✅ Now, apply_brand_gst(Clothing_Shop) is executed before any object is created.
+
+----------------------------------------------------------------------------------------------------------------
+📌 Step 2: Executing apply_brand_gst(Clothing_Shop)
+
+Inside apply_brand_gst(cls), we do the following things:
+1️⃣ Store the original constructor in original_init
+
+original_init = cls.__init__ # STORES THE ORIGNAL CONSTRUCTOR
+original_init now holds the reference to Clothing_Shop.__init__. <- WHICH IS CONSTRUCTOR
+
+But we do NOT execute original_init here. 
+BECAUSE new_init() <- WHICH IS INNER FUNCTION OF apply_brand_gst()
+
+2️⃣ Define new_init
+
+def new_init(self, brand, base_price):
+This function does NOT execute immediately.
+
+It will execute ONLY when an object is created.
+
+3️⃣ Replace the class’s __init__ with new_init
+
+cls.__init__ = new_init # BEFORE THE RETURN STATEMENT IN THE SCRIPT THIS HAPPENS WHEN @apply_brand_gst GETS CALLED..
+Now, when Clothing_Shop() is called, it will use new_init instead of the original __init__ <- THIS BOTH ARE CONSTRUCTOR..
+
+4️⃣ Return cls X 
+
+return cls
+Clothing_Shop now refers to the modified version where __init__(CONSTRUCTOR) has been replaced. BY THIS STATEMENT -> cls.__init__ = new_init
+
+✅ At this point, new_init is ready, but it has NOT been executed yet.
+✅ It will run when we create an object.
+
+📌 Step 3: Creating an Object
+Now, we create an object:
+
+Y = Clothing_Shop('Nike', 7000)
+Does it go to the class or the decorator?
+👉 It goes to the modified Clothing_Shop, which now has new_init as its constructor. -> MEANS IT WILL GO IN CLASS BUT,BY CREATING OBJECT IS CALLED AND WHICH 
+MEAN CONSTRUCTOR GET CALL BUT NOW, ORIGNAL CONSTRUCTOR IS REPLACED BY NEW FUNCTION CONSTRUCTOR WHICH IS SAVED BY THIS STATEMENT cls.__init__ = new_init
+DURING THE FIRST EXECUTION OF @apply_brand_gst
+
+🔹 Now, new_init executes because Clothing_Shop('Nike', 7000) is called.
+
+📌 Step 4: Execution of new_init
+Inside new_init(self, brand, base_price):
+1️⃣ brand = 'Nike', base_price = 7000
+2️⃣ Calculate GST:
+
+sgst = (base_price * 0.1) / 100  
+cgst = (base_price * 0.1) / 100  
+total_price = base_price + sgst + cgst
+3️⃣ Call the original constructor <- WHICH IS ALREADY SAVED BY THIS STATEMENT original_init = cls.__init__:
+
+original_init(self, brand, total_price)
+This calls Clothing_Shop.__init__, but now with total_price instead of base_price.
+
+The original __init__ sets self.brand_name = 'Nike' and self.price = total_price.
+
+✅ Now the object is fully initialized with the modified price.
+
+📌 Step 5: Accessing the Object’s Attributes
+print(f"Brand: {Y.brand_name}, Price with GST: ₹{Y.price}")
+✅ Y.brand_name → 'Nike'
+
+✅ Y.price → total_price (GST included)
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+BELOW EXPLAINATION IS BASED ON WHILE ACCESSING THE REFERENCE VARIABLE OF Y.BRAND_NAME WHAT WILL BE THE FLOW I MEAN DO IT
+DIRECTLY GO IN CLASS OR THROUGH DECORATOR?
+
+-> When we access:
+
+Y.brand_name
+
+📌 Flow of Execution
+1️⃣ Does it go to the decorator?
+❌ No! The decorator only modifies the class at definition time. Once the object (Y) is created, the decorator has no further role in attribute access.
+
+2️⃣ Does it go to the class?
+✅ Yes! Since brand_name is a regular instance attribute, Python directly looks it up in Y.
+
+🔍 Python's Attribute Lookup Process
+Step 1: Python first looks in Y's instance dictionary (Y.__dict__). # ALL DATA OF INSTANCE IS STORE IN THE FORM OF DICTIONARY WHERE IT CHECK ACCORDING AS SHOWN
+IN BELOW..
+
+Step 2: It finds brand_name there ({'brand_name': 'Nike', 'price': 7014.0}).
+
+Step 3: Returns 'Nike'.
+
+👉 Conclusion:
+Y.brand_name does NOT go through the decorator. It directly accesses the attribute stored in the object. The decorator only changed the constructor behavior, not attribute lookup.
+
